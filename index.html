@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>拾光圣诞 · 星光回忆</title><link rel="stylesheet" href="./christmas.css"><link rel="stylesheet" href="./entrance.css"><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script></head>
+<body>
+<section id="entrance-gate" aria-labelledby="entrance-title"><div><span class="edition">A LITTLE CHRISTMAS MAGIC</span><h2 id="entrance-title">把回忆，点成星光。</h2><p>一场星光入场，四种心意形态。</p><button id="light-tree" disabled>正在准备星光…</button><small>本地运行 · 无需摄像头</small></div></section>
+<div id="entrance-veil" aria-hidden="true"></div><div id="entrance-flash" aria-hidden="true"></div><button id="skip-entrance" hidden>跳过开场</button>
+<div id="scene" aria-label="可旋转的圣诞粒子场景"></div>
+<header class="topbar"><a class="brand" href="./">✦ <span>拾光圣诞<small>A LITTLE CHRISTMAS MAGIC</small></span></a><div class="top-actions"><span class="privacy">本地运行 · 照片不上传</span><button id="replay-entrance" class="quiet">重播开场</button><button id="fullscreen" class="quiet" title="只看作品，按 Esc 退出全屏">全屏欣赏</button></div></header>
+<section class="intro"><div class="edition">CHRISTMAS, IN YOUR MEMORIES</div><h1>把回忆，<br>藏进一树星光。</h1><p>点亮星光，让回忆慢慢聚拢。<br>切换四种形态，轻点照片珍藏瞬间。</p><label class="upload-button" for="photos" tabindex="0">＋ 放入我的照片</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><div id="photo-status" class="subtle" role="status">点击下方缩略图，先看一张示例照片</div></section>
+<div class="scene-caption"><span id="shape-label">THE CHRISTMAS TREE</span><strong id="shape-description">让美好，慢慢聚拢</strong></div>
+<section class="control-panel" aria-label="场景设置">
+ <div class="panel-actions">
+    <button id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer">设置</button>
+ </div>
+ <div id="settings-drawer" hidden>
+<details id="photo-order-settings"><summary>照片顺序</summary>
+ <p class="subtle">为照片选择新位置。调整后，照片按新顺序展示。</p>
+ <ol id="photo-order-list" aria-label="照片播放顺序"></ol>
+</details>
+<details class="lighting-settings"><summary>光效设置</summary>
+<form id="lighting-controls" class="lighting-form" aria-label="光效设置">
+ <div><label for="fx-photo-count">照片球数量 <output for="fx-photo-count">7 颗</output></label><input id="fx-photo-count" name="photoCount" type="range" min="1" max="21" step="1" value="7"></div>
+ <div><label for="fx-decoration-count">挂饰数量 <output for="fx-decoration-count">21 件</output></label><input id="fx-decoration-count" name="decorationCount" type="range" min="1" max="21" step="1" value="21"></div>
+ <label for="fx-greenery">树身绿色<select id="fx-greenery" name="greenery"><option value="accent">少量点缀</option><option value="balanced" selected>自然绿</option><option value="lush">浓绿</option></select></label>
+ <div><label for="fx-tree">树身亮度 <output for="fx-tree">100%</output></label><input id="fx-tree" name="treeBrightness" type="range" min="50" max="150" value="100"></div>
+ <div><label for="fx-cloud">星云亮度 <output for="fx-cloud">100%</output></label><input id="fx-cloud" name="cloudBrightness" type="range" min="50" max="170" value="100"></div>
+ <div><label for="fx-glow">柔光光晕 <output for="fx-glow">100%</output></label><input id="fx-glow" name="glow" type="range" min="0" max="150" value="100"></div>
+ <div><label for="fx-twinkle">星芒闪烁 <output for="fx-twinkle">100%</output></label><input id="fx-twinkle" name="twinkle" type="range" min="0" max="130" value="100"></div>
+ <fieldset class="lighting-toggles"><legend>场景细节</legend>
+  <label><input name="reflection" type="checkbox" checked>树下倒影</label>
+  <label><input name="foreground" type="checkbox" checked>前景星尘</label>
+  <label><input name="crystals" type="checkbox" checked>枝头水晶</label>
+  <label><input name="decorations" type="checkbox" checked>节日挂饰</label>
+  <label><input name="photoLight" type="checkbox" checked>照片枝光</label>
+  <label><input name="bellSound" type="checkbox">轻铃音</label>
+ </fieldset>
+ <button type="reset" class="quiet">恢复默认</button>
+</form></details>
+<details class="input-help"><summary>鼠标与键盘</summary><p>拖动旋转，滚轮缩放。点击照片球或缩略图查看，方向键翻页，Esc 关闭。底部可切换形态、暂停自转和调整画质。</p></details>
+</div></section>
+<nav class="shape-dock" aria-label="粒子形态"><button data-shape="tree" class="selected"><span>♧</span>圣诞树</button><button data-shape="cloud"><span>✧</span>星光云</button><button data-shape="ring"><span>❋</span>圣诞花环</button><button data-shape="heart"><span>♡</span>爱心</button></nav>
+<footer><span>拖动旋转 · 滚轮缩放 · <span id="photo-pick-hint">点击照片球</span></span><button class="quiet" id="motion">暂停自转</button><select id="quality" aria-label="画质"><option value="high">精细画质</option><option value="low">流畅画质</option></select></footer>
+<div id="loading" role="status">正在点亮圣诞树…</div>
+<dialog id="photo-dialog" aria-label="照片查看" aria-describedby="photo-title"><div class="photo-frame"><img id="large-photo" alt="选中的圣诞回忆"><span class="photo-glass" aria-hidden="true"></span><canvas id="christmas-frame-canvas" class="christmas-frame-canvas" aria-hidden="true"></canvas><button id="close-photo" aria-label="关闭照片" title="关闭照片">×</button></div><div class="photo-caption"><span id="photo-title"></span></div><div class="photo-nav"><button id="previous-photo" aria-label="上一张">上一张</button><span id="photo-index"></span><button id="next-photo" aria-label="下一张">下一张</button></div></dialog>
+<script type="module" src="./app.runtime.js"></script>
+<aside class="project-attribution" aria-label="项目来源与整合"><strong>来源与整合</strong><a href="https://github.com/lishiyun821/christmas-tree" target="_blank" rel="noopener noreferrer">开场动画 · lishiyun821</a><a href="https://github.com/Iris-change/shiguang-christmas-tree" target="_blank" rel="noopener noreferrer">四形态场景 · Iris-change</a><a href="https://github.com/Silas1220" target="_blank" rel="noopener noreferrer">整合适配 · Silas1220</a><a href="https://github.com/Silas1220/shiguang-christmas-integrated" target="_blank" rel="noopener noreferrer">查看整合项目 ↗</a></aside></body></html>
